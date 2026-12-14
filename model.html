@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f7fc">
 <title>建模设计 · 卖场设计工作台</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f8a63'/%3E%3Cpath d='M16 6 26 11v10l-10 5-10-5V11z M16 16l10-5M16 16v10M16 16 6 11' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 
-<script type="module" src="./main.js?v=hdr2"></script>
+<script type="module" src="./main.js?v=floor1"></script>
 </head>
 <body>
 <header class="top">
@@ -63,6 +63,8 @@
         <option value="atrium">日光中庭</option>
         <option value="gallery">暖光精品廊</option>
       </select></label>
+      <h3>场地地板</h3>
+      <div id="floor-options" aria-label="场地地板" role="group"></div>
       <h3>新建矩形场地</h3>
       <div class="dims two"><label class="field">宽 mm<input id="rect-w" type="number" value="9000" min="500"></label><label class="field">长 mm<input id="rect-l" type="number" value="14200" min="500"></label></div>
       <button id="btn-rect" class="outline block">用这个尺寸新建场景</button>

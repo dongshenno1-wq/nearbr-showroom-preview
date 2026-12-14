@@ -104,3 +104,12 @@ dialog .check{display:flex;gap:6px;align-items:center;font-size:13px;color:var(-
 [hidden]{display:none!important}
 
 .tabs button{white-space:nowrap}
+
+#floor-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#floor-options button{display:grid;grid-template-columns:26px 1fr;align-items:center;text-align:left;column-gap:7px;font-size:13px;padding:7px;min-height:50px}
+#floor-options button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#eff4ff;box-shadow:inset 0 0 0 1px var(--accent)}
+#floor-options span{width:26px;height:30px;border-radius:5px;box-shadow:inset 0 0 0 1px #0001;grid-row:1/span 2}
+#floor-options button:not([data-floor=peach]) span{grid-row:1}
+#floor-options small{color:var(--muted);font-size:11px}
+#floor-options [data-floor=wood] span{background-image:repeating-linear-gradient(3deg,#71432666 0 1px,transparent 1px 6px)}
+#floor-options [data-floor=peach] span{background-image:linear-gradient(#fff9 1px,transparent 1px),linear-gradient(90deg,#fff9 1px,transparent 1px);background-size:13px 15px}
