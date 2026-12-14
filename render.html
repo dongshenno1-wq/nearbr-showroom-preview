@@ -23,9 +23,17 @@
     .render-body img[hidden] { display: none; }
     #render-source { position: fixed; left: -200vw; top: 0; width: 1200px; height: 750px; pointer-events: none; }
     @media(max-width:760px){.render-body{grid-template-columns:1fr;padding:10px}.render-controls{grid-template-columns:1fr 1fr}.render-controls h2,.render-controls .wide{grid-column:1/-1}.render-output{min-height:240px}}
+  
+    .render-controls summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14px}
+    .render-controls details label{margin-top:12px}
+    .render-controls label:has(input){grid-template-columns:1fr auto;align-items:center;gap:4px}
+    .render-controls input{grid-column:1/-1;margin:0}
+    .render-controls select,.render-controls label,.render-controls details{min-width:0;width:100%}
+    .render-controls details{border-top:1px solid var(--line);padding-top:12px}
+    @media(min-width:761px){.render-output{position:sticky;top:0}}
   </style>
   
-  <script type="module" src="./renderPage.js?v=trace2"></script>
+  <script type="module" src="./renderPage.js?v=pro1"></script>
 </head>
 <body class="render-page">
   <header class="top">
@@ -46,9 +54,15 @@
           <option value="filament" disabled>Filament · 待集成</option>
         </select>
       </label>
+      <label class="wide">空间预设<select id="look"></select></label>
+      <p id="look-note" class="render-hint wide"></p>
+      <label class="wide">相机视角<select id="angle"><option value="original">沿用建模视角</option><option value="front">顾客视角 · 1.65 米</option><option value="persp">斜视全景</option><option value="top">俯视布局</option></select></label>
+      <label class="wide">主灯色温<select id="kelvin"><option value="3000">3000 K · 暖黄</option><option value="4000">4000 K · 暖白</option><option value="5000">5000 K · 自然白</option><option value="6500">6500 K · 日光</option></select></label>
       <label class="wide">灯光强度 <span class="range-value" id="light-value">100%</span>
         <input id="light-strength" type="range" min="25" max="175" value="100" step="5">
       </label>
+      <details class="wide"><summary>分区灯光与曝光</summary><div id="lighting"></div></details>
+      <details class="wide"><summary>棉、金属与皮革</summary>
       <label>棉质感 <span class="range-value" id="cotton-value">100%</span>
         <input id="cotton-strength" type="range" min="0" max="200" value="100" step="5">
       </label>
@@ -58,6 +72,7 @@
       <label>皮革质感 <span class="range-value" id="leather-value">100%</span>
         <input id="leather-strength" type="range" min="0" max="200" value="100" step="5">
       </label>
+      </details>
       <div class="wide" id="trace-options" hidden><label>路径追踪质量<select id="trace-quality"><option value="4">快速预览 · 4 次采样</option><option value="48">精细出图 · 48 次采样</option></select></label></div>
       <button type="button" id="trace-cancel" class="outline block wide" hidden>取消路径追踪</button>
       <button type="button" id="render-again" class="primary block wide">开始渲染</button>
