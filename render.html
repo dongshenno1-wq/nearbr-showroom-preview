@@ -25,7 +25,7 @@
     @media(max-width:760px){.render-body{grid-template-columns:1fr;padding:10px}.render-controls{grid-template-columns:1fr 1fr}.render-controls h2,.render-controls .wide{grid-column:1/-1}.render-output{min-height:240px}}
   </style>
   
-  <script type="module" src="./renderPage.js?v=floor1"></script>
+  <script type="module" src="./renderPage.js?v=trace2"></script>
 </head>
 <body class="render-page">
   <header class="top">
@@ -58,6 +58,8 @@
       <label>皮革质感 <span class="range-value" id="leather-value">100%</span>
         <input id="leather-strength" type="range" min="0" max="200" value="100" step="5">
       </label>
+      <div class="wide" id="trace-options" hidden><label>路径追踪质量<select id="trace-quality"><option value="4">快速预览 · 4 次采样</option><option value="48">精细出图 · 48 次采样</option></select></label></div>
+      <button type="button" id="trace-cancel" class="outline block wide" hidden>取消路径追踪</button>
       <button type="button" id="render-again" class="primary block wide">开始渲染</button>
       <p class="render-hint wide" id="plugin-hint">渲染在当前设备浏览器中运行。页面打开后不会自动出图；调整设置后再点击「开始渲染」。</p>
     </aside>
