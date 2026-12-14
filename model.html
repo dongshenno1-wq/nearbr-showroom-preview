@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#f5f7fc">
+<title>建模设计 · 卖场设计工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f8a63'/%3E%3Cpath d='M16 6 26 11v10l-10 5-10-5V11z M16 16l10-5M16 16v10M16 16 6 11' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=15">
+
+<script type="module" src="./main.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="./index.html" title="返回首页">← 首页</a>
+  <div class="title"><strong>建模设计</strong><span id="scene-name" title="点击重命名">未命名场景</span><em id="save-state">未保存</em></div>
+  <div class="top-actions">
+    <button id="btn-undo" class="icon-btn" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>↶</button>
+    <button id="btn-redo" class="icon-btn" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled>↷</button>
+    <button id="btn-scenes" class="ghost">场景列表</button>
+    <button id="btn-render" class="outline" disabled>渲染</button>
+    <button id="btn-save" class="primary" data-testid="btn-save">保存场景</button>
+  </div>
+</header>
+<main>
+  <aside id="panel" class="panel" aria-label="工具面板">
+    <div class="sheet-handle" id="sheet-handle"><span></span></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="models" class="active">我的模型</button>
+      <button role="tab" data-tab="photo">照片生模</button>
+      <button role="tab" data-tab="venue">场地</button>
+      <button role="tab" data-tab="scenes">场景</button>
+    </nav>
+    <section class="tab-body" data-body="models">
+      <div class="row"><select id="model-category-filter" aria-label="模型所属国家"><option value="">全部国家</option></select><button id="model-add-category" class="outline small">新增国家</button></div>
+      <div class="row"><input id="model-search" type="search" placeholder="搜索模型名称"><button id="btn-upload" class="outline small">上传 GLB</button></div>
+      <p class="hint">点击模型卡片加入场景。平面图里同名的货架会自动用这里的模型。</p>
+      <div id="model-grid" class="model-grid"></div>
+      <button id="btn-restore-seeds" class="link small">恢复内置模型</button>
+    </section>
+    <section class="tab-body" data-body="photo" hidden>
+      <div id="photo-notice" class="notice" hidden></div>
+      <form id="photo-form" autocomplete="off">
+        <label class="field">模型名称 <b>*</b><input name="name" required maxlength="60" placeholder="例如：新款花车"></label>
+        <div class="dims"><label class="field">宽 mm<input name="width" type="number" min="1" inputmode="numeric" placeholder="1200"></label>
+          <label class="field">深 mm<input name="depth" type="number" min="1" inputmode="numeric" placeholder="450"></label>
+          <label class="field">高 mm<input name="height" type="number" min="1" inputmode="numeric" placeholder="1500"></label></div>
+        <p class="hint">填写真实尺寸，生成后会按尺寸缩放。</p>
+        <div class="photo-head"><strong id="photo-requirements">照片</strong><label class="outline small file-btn">添加照片<input id="photo-input" type="file" accept="image/*" multiple hidden></label></div>
+        <div id="photo-list" class="photo-list"></div>
+        <ul class="tips"><li>每张照片标上方向：前 / 后 / 左 / 右</li><li>白底或干净背景，光线均匀，物体完整入镜</li><li>同一高度、同一距离拍摄四个面效果最好</li></ul>
+        <button id="photo-submit" class="primary block" type="submit">生成三维模型</button>
+      </form>
+      <div id="photo-jobs" class="jobs"></div>
+    </section>
+    <section class="tab-body" data-body="venue" hidden>
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" id="tg-mall" checked><span>商场环境</span></label>
+        <label class="switch"><input type="checkbox" id="tg-walls"><span>围挡</span></label>
+      </div>
+      <label class="field">商场场景<select id="mall-style">
+        <option value="classic">原版商场</option>
+        <option value="atrium">日光中庭</option>
+        <option value="gallery">暖光精品廊</option>
+      </select></label>
+      <h3>新建矩形场地</h3>
+      <div class="dims two"><label class="field">宽 mm<input id="rect-w" type="number" value="9000" min="500"></label><label class="field">长 mm<input id="rect-l" type="number" value="14200" min="500"></label></div>
+      <button id="btn-rect" class="outline block">用这个尺寸新建场景</button>
+      <h3>场地模型 <button id="btn-venue-upload" class="outline small">导入场地模型</button></h3>
+      <p class="hint">支持 GLB / OBJ。导入后可作为场景底图，货架会贴合它的边界。</p>
+      <div id="venue-list" class="list"></div>
+      <h3>平面图场地</h3>
+      <p class="hint">在平面设计图里点「导出 → 导入建模设计」生成的方案。</p>
+      <div id="plan-list" class="list"></div>
+    </section>
+    <section class="tab-body" data-body="scenes" hidden>
+      <div class="row"><button id="btn-new-scene" class="outline small">新建空白场景</button></div>
+      <div id="scene-list" class="list"></div>
+    </section>
+  </aside>
+  <section id="stage" class="stage">
+    <div id="canvas-wrap"></div>
+    <div class="view-tools">
+      <button data-view="persp" title="透视">透视</button><button data-view="top" title="俯视">俯视</button><button data-view="front" title="正视">正视</button><button data-view="fit" title="适应全部">全部</button>
+    </div>
+    <div class="snap-tools">
+      <button id="tg-snap" class="on" aria-pressed="true" title="贴合：靠近其他模型或墙边时自动对齐">贴合</button>
+      <button id="tg-grid-snap" aria-pressed="false" title="网格吸附">网格</button>
+      <select id="grid-step" title="网格步长"><option value="10">10</option><option value="50">50</option><option value="100" selected>100</option></select>
+      <button id="tg-grid" class="on" aria-pressed="true" title="显示网格">网格线</button>
+      <button id="tg-dims" class="on" aria-pressed="true" title="显示尺寸和间距">尺寸</button>
+    </div>
+    <div id="sel-bar" class="sel-bar" hidden>
+      <span id="sel-name"></span>
+      <button data-act="move" class="on">移动</button><button data-act="rotate">旋转</button>
+      <button data-act="left">左转90°</button><button data-act="right">右转90°</button>
+      <button data-act="dup">复制</button><button data-act="del" class="danger">删除</button><button data-act="props">属性</button>
+    </div>
+    <button id="btn-panel" class="fab">模型库</button>
+    <div id="loading" class="loading" hidden><div class="spinner"></div><span id="loading-text">加载中…</span></div>
+  </section>
+</main>
+<dialog id="dialog"></dialog>
+<input id="glb-input" type="file" accept=".glb,model/gltf-binary" hidden>
+<input id="venue-input" type="file" accept=".glb,.obj" hidden>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

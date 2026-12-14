@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>渲染出图 · 卖场设计工作台</title>
+  <link rel="stylesheet" href="style.css?v=15">
+  <style>
+    .render-page { display: flex; flex-direction: column; }
+    .render-page .top { height: auto; min-height: var(--top); flex-wrap: wrap; padding-block: 10px; }
+    .render-options { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .render-options select { width: auto; }
+    .render-options a { color: var(--accent); }
+    .render-body { min-height: 0; flex: 1; padding: 20px; overflow: auto; display:grid; grid-template-columns:minmax(260px,340px) minmax(0,1fr); gap:18px; align-items:start; }
+    .render-controls { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; gap:14px; }
+    .render-controls h2 { margin:0; font-size:17px; }
+    .render-controls label { display:grid; gap:7px; color:var(--muted); font-size:13px; }
+    .render-controls input[type=range] { width:100%; accent-color:var(--accent); }
+    .range-value { color:var(--ink); font-variant-numeric:tabular-nums; }
+    .render-hint { color:var(--muted); font-size:12px; line-height:1.5; margin:0; }
+    .render-output { min-width:0; min-height:320px; padding:12px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+    .render-body img { display: block; max-width: 100%; max-height: min(80vh, 100%); margin: 0 auto; object-fit: contain; }
+    .render-body img[hidden] { display: none; }
+    #render-source { position: fixed; left: -200vw; top: 0; width: 1200px; height: 750px; pointer-events: none; }
+    @media(max-width:760px){.render-body{grid-template-columns:1fr;padding:10px}.render-controls{grid-template-columns:1fr 1fr}.render-controls h2,.render-controls .wide{grid-column:1/-1}.render-output{min-height:240px}}
+  </style>
+  
+  <script type="module" src="./renderPage.js"></script>
+</head>
+<body class="render-page">
+  <header class="top">
+    <a href="./model.html" class="home" id="return-to-model">← 返回建模</a>
+    <div class="title"><strong>渲染出图</strong><span id="render-name"></span></div>
+    <div class="render-options">
+      <a id="render-download" hidden>下载 PNG</a>
+    </div>
+  </header>
+  <section class="render-body" aria-label="渲染设置与结果">
+    <aside class="render-controls">
+      <h2 class="wide">渲染设置</h2>
+      <label class="wide">渲染插件
+        <select id="render-plugin" aria-label="选择渲染插件">
+          <option value="three">Three.js · 浏览器实时渲染</option>
+          <option value="pathtracer">three-gpu-pathtracer · GPU 路径追踪</option>
+          <option value="babylon">Babylon.js · WebGL 渲染</option>
+          <option value="filament" disabled>Filament · 待集成</option>
+        </select>
+      </label>
+      <label class="wide">灯光强度 <span class="range-value" id="light-value">100%</span>
+        <input id="light-strength" type="range" min="25" max="175" value="100" step="5">
+      </label>
+      <label>棉质感 <span class="range-value" id="cotton-value">100%</span>
+        <input id="cotton-strength" type="range" min="0" max="200" value="100" step="5">
+      </label>
+      <label>金属质感 <span class="range-value" id="metal-value">100%</span>
+        <input id="metal-strength" type="range" min="0" max="200" value="100" step="5">
+      </label>
+      <label>皮革质感 <span class="range-value" id="leather-value">100%</span>
+        <input id="leather-strength" type="range" min="0" max="200" value="100" step="5">
+      </label>
+      <button type="button" id="render-again" class="primary block wide">开始渲染</button>
+      <p class="render-hint wide" id="plugin-hint">渲染在当前设备浏览器中运行。页面打开后不会自动出图；调整设置后再点击「开始渲染」。</p>
+    </aside>
+    <div class="render-output">
+      <p id="render-status" role="status">场景已准备好，设置完成后点击「开始渲染」。</p>
+      <img id="render-image" alt="卖场渲染效果图" hidden>
+    </div>
+  </section>
+  <div id="render-source" aria-hidden="true"></div>
+</body>
+</html>
